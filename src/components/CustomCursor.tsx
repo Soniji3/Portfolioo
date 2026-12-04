@@ -1,96 +1,96 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-type Point = {
-  x: number;
-  y: number;
-  time: number;
-};
+export default function CustomCursor() {
+  const cursorRef = useRef<HTMLDivElement>(null);
 
-export default function CursorTrail() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const position = useRef({ x: 0, y: 0 });
+  const current = useRef({ x: 0, y: 0 });
+  const animationFrame = useRef<number | null>(null);
+  const hasPosition = useRef(false);
+
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+    const animate = () => {
+      const easing = 0.95;
 
-    if (!canvas || !ctx) return;
+      current.current.x += (position.current.x - current.current.x) * easing;
 
-    let points: Point[] = [];
-    let animationId = 0;
-    let running = true;
+      current.current.y += (position.current.y - current.current.y) * easing;
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const handleMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-
-      points.push({
-        x: e.clientX,
-        y: e.clientY,
-        time: performance.now(),
-      });
-    };
-
-    const draw = () => {
-      if (!running) return;
-
-      const now = performance.now();
-
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      // Keep only recent cursor positions
-      points = points.filter((p) => now - p.time < 650);
-
-      const color = getComputedStyle(document.documentElement)
-        .getPropertyValue("--vermillion")
-        .trim();
-
-      // Draw the fading trail
-      for (let i = 1; i < points.length; i++) {
-        const previous = points[i - 1];
-        const current = points[i];
-
-        const age = (now - current.time) / 650;
-        const opacity = Math.max(0, 1 - age);
-
-        ctx.beginPath();
-        ctx.moveTo(previous.x, previous.y);
-        ctx.lineTo(current.x, current.y);
-
-        ctx.strokeStyle = color || "#ffff";
-        ctx.globalAlpha = opacity * 0.85;
-        ctx.lineWidth = 5 * (1 - age * 0.5);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.stroke();
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `
+          translate3d(
+            ${current.current.x - 4}px,
+            ${current.current.y - 4}px,
+            0
+          )
+        `;
       }
 
-      ctx.globalAlpha = 1;
+      const distance = Math.hypot(
+        position.current.x - current.current.x,
+        position.current.y - current.current.y,
+      );
 
-      animationId = requestAnimationFrame(draw);
+      if (distance > 0.1) {
+        animationFrame.current = requestAnimationFrame(animate);
+      } else {
+        animationFrame.current = null;
+      }
     };
 
-    resize();
+    const handlePointerMove = (event: PointerEvent) => {
+      position.current = {
+        x: event.clientX,
+        y: event.clientY,
+      };
 
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", handleMove);
+      if (!hasPosition.current) {
+        current.current = { ...position.current };
+        hasPosition.current = true;
+      }
 
-    animationId = requestAnimationFrame(draw);
+      setVisible(true);
+
+      if (animationFrame.current === null) {
+        animationFrame.current = requestAnimationFrame(animate);
+      }
+    };
+
+    const handlePointerLeave = () => {
+      setVisible(false);
+
+      if (animationFrame.current !== null) {
+        cancelAnimationFrame(animationFrame.current);
+        animationFrame.current = null;
+      }
+
+      hasPosition.current = false;
+    };
+
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerleave", handlePointerLeave);
 
     return () => {
-      running = false;
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
+
+      if (animationFrame.current !== null) {
+        cancelAnimationFrame(animationFrame.current);
+      }
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="cursor-trail" />;
+  return (
+    <div
+      ref={cursorRef}
+      className="cursor-trail"
+      style={{
+        opacity: visible ? 1 : 0,
+      }}
+    >
+      <img src="/cursor.png" alt="" draggable={false} width={24} height={24} />
+    </div>
+  );
 }

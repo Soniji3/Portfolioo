@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import CustomCursor from "@/components/CustomCursor";
 
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
@@ -74,35 +75,71 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
+
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lakshya Soni — Software Developer" },
+
+      // Website SEO
+      {
+        title: "Lakshya Soni | Full-Stack & Frontend Developer",
+      },
       {
         name: "description",
-        content: "Portfolio of Lakshya Soni, full-stack developer from Rajasthan.",
+        content:
+          "Explore Lakshya Soni's portfolio. Full-Stack and Frontend Developer specializing in React, TypeScript, Node.js and modern web experiences.",
       },
-      { name: "author", content: "Lakshya" },
-      { property: "og:title", content: "Lakshya Soni — Software Developer" },
+
+      // Open Graph - WhatsApp, LinkedIn, Facebook
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:url",
+        content: "https://lakshya-portfolio-gamma.vercel.app/",
+      },
+      {
+        property: "og:title",
+        content: "Lakshya Soni | Full-Stack & Frontend Developer",
+      },
       {
         property: "og:description",
-        content: "Portfolio of Lakshya Soni, full-stack developer from Rajasthan.",
+        content:
+          "Building modern web experiences with React, TypeScript and Node.js. Explore my projects and portfolio.",
       },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lakshya" },
-    ],
-    links: [
       {
-        rel: "stylesheet",
-        href: appCss,
+        property: "og:image",
+        content: "https://lakshya-portfolio-gamma.vercel.app/portfolio-preview.png",
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Mrs+Saint+Delafield&family=Geist+Mono:wght@400;500&display=swap",
+        property: "og:image:width",
+        content: "1200",
       },
-      { rel: "icon", href: "/portface.png", type: "image/x-icon" },
+      {
+        property: "og:image:height",
+        content: "630",
+      },
+
+      // Twitter / X
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:title",
+        content: "Lakshya Soni | Full-Stack & Frontend Developer",
+      },
+      {
+        name: "twitter:description",
+        content: "Explore my projects, skills and developer portfolio.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://lakshya-portfolio-gamma.vercel.app/portfolio-preview.png",
+      },
+
+      { name: "author", content: "Lakshya Soni" },
     ],
   }),
   shellComponent: RootShell,
@@ -131,7 +168,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <CustomCursor />
       <Outlet />
     </QueryClientProvider>
   );

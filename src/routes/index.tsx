@@ -9,7 +9,6 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
-import CustomCursor from "@/components/CustomCursor";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -205,8 +204,6 @@ function Index() {
 
   return (
     <main className="min-h-screen overflow-x-hidden">
-      <CustomCursor />
-
       <header
         className={`${section} mx-auto flex max-w-[1400px] items-center justify-between py-6`}
       >
