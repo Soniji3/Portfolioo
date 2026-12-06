@@ -51,6 +51,31 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Lakshya Soni — Full-Stack & Frontend Developer" },
+      {
+        name: "description",
+        content:
+          "Selected works, skills and credentials of Lakshya Soni, a Rajasthan-based software developer and CS graduate.",
+      },
+      { property: "og:title", content: "Lakshya Soni — Full-Stack & Frontend Developer" },
+      {
+        property: "og:description",
+        content: "Explore the portfolio, projects, skills and experience of Lakshya Soni.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://lakshya-portfolio-gamma.vercel.app/" },
+      { property: "og:image", content: "https://lakshya-portfolio-gamma.vercel.app/portface.png" },
+      { property: "og:image:width", content: "1254" },
+      { property: "og:image:height", content: "1254" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:image", content: "https://lakshya-portfolio-gamma.vercel.app/portface.png" },
+    ],
+  }),
+  component: Index,
+});
 
 const EMAIL = "sonilakshya0177@gmail.com";
 const RESUME =
