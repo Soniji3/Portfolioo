@@ -74,60 +74,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
-
-    meta: [
-      { charSet: "utf-8" },
-      {
-        name: "viewport",
-        content: "width=device-width, initial-scale=1",
-      },
-      { title: "Lakshya Soni — Software Developer" },
-      {
-        name: "description",
-        content: "Portfolio of Lakshya Soni, full-stack developer from Rajasthan.",
-      },
-      { name: "author", content: "Lakshya" },
-
-      // Open Graph
-      {
-        property: "og:title",
-        content: "Lakshya Soni — Software Developer",
-      },
-      {
-        property: "og:description",
-        content: "Portfolio of Lakshya Soni, full-stack developer from Rajasthan.",
-      },
-      { property: "og:type", content: "website" },
-      {
-        property: "og:url",
-        content: "https://lakshya-portfolio-gamma.vercel.app/",
-      },
-      {
-        property: "og:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/Preview.png",
-      },
-      {
-        property: "og:image:width",
-        content: "1200",
-      },
-      {
-        property: "og:image:height",
-        content: "630",
-      },
-      {
-        property: "og:image:alt",
-        content: "Lakshya Soni Portfolio Preview",
-      },
-
-      // Twitter
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lakshya" },
-      {
-        name: "twitter:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/Preview.png",
-      },
-    ],
-
     links: [
       {
         rel: "stylesheet",
