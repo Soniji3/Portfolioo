@@ -255,6 +255,7 @@ function Index() {
           <p className="rise text-xl font-medium md:text-3xl">Hi, I am Lakshya.</p>
           <h1 className="rise mt-4 text-[clamp(3rem,11vw,10.5rem)] font-extrabold lowercase leading-[0.86] tracking-[-0.06em]">
             software developer
+            <br />
             <span className="block h-[1.1em] overflow-hidden">
               <span key={role} className="rise block leading-none">
                 {ROLES[role]}
@@ -262,7 +263,8 @@ function Index() {
             </span>
           </h1>
         </div>
-        <div className="mt-16 grid gap-8 text-base leading-snug md:grid-cols-3 md:text-lg">
+
+        <div className="rise mt-12 grid gap-8 border-t border-border pt-8 text-sm leading-relaxed sm:grid-cols-2 lg:grid-cols-3">
           <p>
             Rajasthan-based multidisciplinary developer and CS graduate from Rajasthan University.
             Crafting visual stories and resilient web apps.
@@ -283,24 +285,25 @@ function Index() {
             </span>
           </p>
         </div>
+
         <a
           href="#work"
           className={`${mono} mx-auto mt-14 flex flex-col items-center gap-3 text-foreground`}
         >
-          Explore my work
+          <span>explore my work</span>
           <span className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground transition-transform hover:translate-y-1">
             ↓
           </span>
         </a>
       </section>
 
-      {/* Red: selected works */}
+      {/* Selected works filter header (vermillion red) */}
       <section
         id="work"
         className={`${section} scroll-mt-0 bg-vermillion py-20 text-paper md:py-28`}
       >
         <div className="mx-auto max-w-[1400px]">
-          <p className="max-w-5xl text-[clamp(1.4rem,3.4vw,3rem)] font-medium leading-[1.4] tracking-[-0.03em]">
+          <p className="max-w-4xl text-2xl font-semibold leading-relaxed tracking-tight md:text-5xl">
             As a multidisciplinary developer, I build{" "}
             {CATS.map((c) => (
               <button
@@ -323,7 +326,8 @@ function Index() {
             ))}{" "}
             for different types of projects
           </p>
-          <h2 className="mt-20 text-[clamp(3.5rem,14vw,13rem)] font-extrabold lowercase leading-[0.85] tracking-[-0.065em]">
+
+          <h2 className="mt-16 text-[clamp(3.5rem,14vw,14rem)] font-extrabold lowercase leading-[0.85] tracking-[-0.065em]">
             selected works
             <sup
               key={filtered.length}
@@ -335,25 +339,27 @@ function Index() {
         </div>
       </section>
 
-      {/* Works list */}
-      <section className={`${section} py-10`}>
+      {/* Typographic works list (cream) */}
+      <section className={`${section} bg-stone py-16 md:py-24`}>
         <ul className="mx-auto max-w-[1400px]">
           {filtered.map((p) => (
-            <li key={p.n} className="rise">
+            <li key={p.n}>
               <button
                 onClick={() => setOpen(p)}
-                className="flex w-full flex-col items-center gap-4 border-b border-border py-10 text-center transition-all hover:opacity-75 md:py-14"
+                className="flex w-full flex-col items-center gap-4 border-b border-border py-10 text-center transition-opacity hover:opacity-70 md:py-14"
               >
-                <span className="text-4xl font-bold tracking-tight md:text-7xl">{p.title}</span>
-                <span className="flex flex-wrap justify-center gap-2">
+                <div className="flex flex-wrap justify-center gap-2">
                   {p.badges.map((b) => (
                     <span
                       key={b}
-                      className="rounded-full border border-foreground px-3 py-1 font-mono text-[11px] uppercase tracking-wider"
+                      className="rounded-full border border-foreground px-3 py-1 font-mono text-[11px] uppercase tracking-widest"
                     >
                       {b}
                     </span>
                   ))}
+                </div>
+                <span className="text-4xl font-extrabold tracking-[-0.04em] md:text-7xl">
+                  {p.title}
                 </span>
               </button>
             </li>
@@ -364,14 +370,15 @@ function Index() {
             </li>
           )}
         </ul>
+
         <a href="#contact" className={`${mono} mt-14 block text-center text-foreground`}>
           Got a project? ↓
         </a>
       </section>
 
-      {/* Black: let's talk */}
+      {/* Black section: let's talk */}
       <section id="contact" className={`${section} bg-carbon py-24 text-paper md:py-36`}>
-        <div className="mx-auto flex max-w-[1400px] flex-col items-center text-center">
+        <div className="mx-auto max-w-[1400px]">
           <h2 className="text-[clamp(4rem,16vw,15rem)] font-extrabold lowercase leading-[0.85] tracking-[-0.065em]">
             let's talk
           </h2>
@@ -385,19 +392,19 @@ function Index() {
         </div>
       </section>
 
-      {/* Archives */}
+      {/* Archives & Awards (light stone) */}
       <section className={`${section} bg-stone py-20`}>
         <div className="mx-auto max-w-[1400px]">
-          <span className={mono}>Awards & Archives</span>
+          <p className={mono}>Awards & Archives</p>
           <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 ">
-            {CERTS.map(([n, name, org, tags, url, cta]) => (
+            {CERTS.map(([n, title, org, tags, url, cta]) => (
               <div
                 key={n}
                 className="flex min-h-60 flex-col justify-between bg-stone p-6 hover:bg-[#b6b6b6]"
               >
-                <span className="font-mono text-xs">{n}</span>
+                <span className={mono}>{n}</span>
                 <div>
-                  <h3 className="text-2xl font-bold leading-tight tracking-[-0.03em]">{name}</h3>
+                  <h3 className="text-xl font-bold tracking-tight">{title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">
                     {org} — {tags}
                   </p>
@@ -406,7 +413,7 @@ function Index() {
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest underline underline-offset-4"
+                      className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-widest underline underline-offset-4 hover:opacity-60"
                     >
                       {cta}
                       <ArrowUpRight className="h-3 w-3" />
@@ -423,14 +430,19 @@ function Index() {
         </div>
       </section>
 
-      {/* Red: few words */}
-      <section id="about" className={`${section} bg-vermillion py-20 text-paper md:py-28`}>
+      {/* Red section: few words */}
+      <section id="about" className={`${section} bg-vermillion py-24 text-paper md:py-32`}>
         <div className="mx-auto max-w-[1400px]">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Few words ↓</span>
-          <div className="mt-12 grid gap-14 md:grid-cols-2">
-            <div>
-              <span className="font-mono text-xs opacity-80">about me</span>
-              <ul className="mt-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">
+            Few words ↓
+          </p>
+
+          <div className="mt-12 grid gap-16 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span className="font-mono text-xs uppercase tracking-widest opacity-80">
+                about me
+              </span>
+              <ul className="mt-4 space-y-1">
                 {ABOUT.map((a) => (
                   <li
                     key={a}
@@ -441,7 +453,8 @@ function Index() {
                 ))}
               </ul>
             </div>
-            <div className="space-y-6 text-lg leading-relaxed md:pt-8 md:text-xl">
+
+            <div className="space-y-6 text-lg leading-relaxed opacity-95 md:text-xl lg:col-span-6">
               <p>
                 My journey started in the Computer Science classrooms of Rajasthan University, where
                 curiosity about how the web works turned into a habit of building things for it.
@@ -457,7 +470,8 @@ function Index() {
               </p>
             </div>
           </div>
-          <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-paper/40 pt-8 md:flex-row md:items-center">
+
+          <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-paper/30 pt-10">
             <p className="text-2xl font-semibold tracking-tight md:text-4xl">
               I'm available for freelance work, in-house or remote
             </p>
@@ -469,15 +483,15 @@ function Index() {
         </div>
       </section>
 
-      {/* Stack */}
-      <section className={`${section} py-20`}>
-        <div className="mx-auto max-w-[1400px] text-center">
-          <span className={mono}>Partners in crime — tech stack & tools</span>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+      {/* Partners in crime / tech stack (cream) */}
+      <section className={`${section} bg-stone py-20`}>
+        <div className="mx-auto max-w-[1400px]">
+          <p className={mono}>Partners in crime — tech stack & tools</p>
+          <div className="mt-8 flex flex-wrap gap-3">
             {STACK.map((s) => (
               <span
                 key={s}
-                className="rounded-full border border-foreground px-5 py-2 text-xl font-semibold tracking-tight md:text-3xl"
+                className="rounded-full border border-foreground px-5 py-2 text-xl font-semibold tracking-tight md:text-2xl"
               >
                 {s}
               </span>
@@ -486,18 +500,19 @@ function Index() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Dark watermark signature footer */}
       <footer
         className={`${section} relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-carbon pb-8 pt-24 text-paper`}
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center font-script text-[clamp(8rem,30vw,28rem)] leading-none opacity-10"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none text-center font-script text-[clamp(8rem,32vw,30rem)] leading-none text-paper/10"
         >
           Lakshya
         </span>
-        <div className="relative mx-auto flex max-w-[1400px] flex-col items-center gap-8 text-center">
-          <div className="text-[clamp(2rem,6vw,5rem)] font-extrabold lowercase tracking-[-0.05em]">
+
+        <div className="relative mx-auto flex max-w-[1400px] flex-col items-center gap-10 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xl font-bold tracking-tight md:text-3xl">
             <a
               href="https://github.com/Soniji3"
               target="_blank"
@@ -520,6 +535,7 @@ function Index() {
               resume
             </a>
           </div>
+
           <button
             onClick={copyEmail}
             className="rounded-full border border-paper px-6 py-3 transition-colors hover:bg-paper hover:text-carbon"
@@ -532,27 +548,32 @@ function Index() {
         </div>
       </footer>
 
-      {/* Filter island */}
-      <div className="fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
-        <div className="flex max-w-full items-center gap-2 overflow-x-auto rounded-full bg-carbon py-2 pl-5 pr-2 text-paper shadow-2xl ring-1 ring-paper/10 transition-all duration-500">
+      {/* Floating filter island */}
+      <aside
+        aria-label="Active filter status"
+        className="fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 pointer-events-none"
+      >
+        <div className="pointer-events-auto flex max-w-full items-center gap-3 overflow-x-auto rounded-full bg-carbon/90 px-4 py-2.5 text-paper shadow-2xl backdrop-blur-md">
           <span className="whitespace-nowrap text-sm font-medium">
             <span key={filtered.length} className="rise inline-block tabular-nums">
               {filtered.length}
             </span>{" "}
             selected work{filtered.length === 1 ? "" : "s"}
           </span>
+
           {active.map((a) => (
             <button
               key={a}
               onClick={() =>
                 cats.includes(a) ? toggle(cats, setCats, a) : toggle(techs, setTechs, a)
               }
-              className="rise inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-vermillion px-3 py-1 text-xs transition-transform active:scale-90"
+              className="rise inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-vermillion px-3 py-1 text-xs font-semibold text-paper hover:opacity-85"
             >
               {a}
               <X className="h-3 w-3" />
             </button>
           ))}
+
           {active.length > 0 ? (
             <button
               onClick={() => {
@@ -572,20 +593,27 @@ function Index() {
             </a>
           )}
         </div>
-      </div>
+      </aside>
 
+      {/* Case-study drawer */}
       <Sheet open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+        <SheetContent
+          side="right"
+          className="w-full overflow-y-auto bg-stone p-8 sm:max-w-xl md:p-12"
+        >
           {open && (
             <>
-              <SheetHeader>
-                <span className={mono}>Case study {open.n}</span>
+              <SheetHeader className="text-left">
+                <span className={mono}>Project {open.n}</span>
                 <SheetTitle className="text-4xl font-bold tracking-[-0.04em]">
                   {open.title}
                 </SheetTitle>
-                <SheetDescription>{open.desc}</SheetDescription>
+                <SheetDescription className="text-base text-foreground/80">
+                  {open.desc}
+                </SheetDescription>
               </SheetHeader>
-              <div className="space-y-8 px-4 pb-8">
+
+              <div className="mt-8 space-y-6 text-sm">
                 <div className="flex flex-wrap gap-2">
                   {open.tech.map((t) => (
                     <span
@@ -596,6 +624,7 @@ function Index() {
                     </span>
                   ))}
                 </div>
+
                 {(
                   [
                     ["Architectural highlights", open.highlights],
@@ -603,7 +632,7 @@ function Index() {
                   ] as const
                 ).map(([h, items]) => (
                   <div key={h}>
-                    <span className={mono}>{h}</span>
+                    <p className={mono}>{h}</p>
                     <ul className="mt-2">
                       {items.map((i) => (
                         <li key={i} className="border-b border-border py-2">
@@ -613,12 +642,14 @@ function Index() {
                     </ul>
                   </div>
                 ))}
+
                 <div>
-                  <span className={mono}>Code overview</span>
+                  <p className={mono}>Code snippet</p>
                   <pre className="mt-2 overflow-x-auto rounded-lg bg-carbon p-4 font-mono text-xs text-paper">
                     {open.code}
                   </pre>
                 </div>
+
                 <a
                   href={open.repo}
                   target="_blank"
