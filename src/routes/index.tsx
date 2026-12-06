@@ -29,12 +29,18 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://lakshya-portfolio-gamma.vercel.app/" },
       // NEW: preview image
-      { property: "og:image", content: "https://lakshya-portfolio-gamma.vercel.app/og-image.png" },
+      {
+        property: "og:image",
+        content: "https://lakshya-portfolio-gamma.vercel.app/PreviewImage.png",
+      },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Lakshya Soni portfolio preview" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://lakshya-portfolio-gamma.vercel.app/og-image.png" },
+      {
+        name: "twitter:image",
+        content: "https://lakshya-portfolio-gamma.vercel.app/PreviewImage.png",
+      },
     ],
   }),
   component: Index,
