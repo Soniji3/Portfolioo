@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
       // NEW: preview image
       {
         property: "og:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/PreviewImage.png",
+        content: "https://lakshya-portfolio-gamma.vercel.app/portface.png",
       },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/PreviewImage.png",
+        content: "https://lakshya-portfolio-gamma.vercel.app/portface.png",
       },
     ],
   }),
