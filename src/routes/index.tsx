@@ -27,11 +27,11 @@ export const Route = createFileRoute("/")({
           "Selected works, skills and credentials of Lakshya Soni, software developer from Rajasthan.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://lakshya-portfolio-gamma.vercel.app/Preview.png" },
+      { property: "og:url", content: "https://lakshya-portfolio-gamma.vercel.app/Previewe.png" },
       // NEW: preview image
       {
         property: "og:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/Preview.png",
+        content: "https://lakshya-portfolio-gamma.vercel.app/Previewe.png",
       },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/Preview.png",
+        content: "https://lakshya-portfolio-gamma.vercel.app/Previewe.png",
       },
     ],
   }),
