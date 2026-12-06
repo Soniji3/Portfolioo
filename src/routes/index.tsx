@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/sheet";
 import CustomCursor from "@/components/CustomCursor";
 
+const PREVIEW_URL = "https://lakshya-portfolio-gamma.vercel.app/";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -26,19 +28,18 @@ export const Route = createFileRoute("/")({
         content: "Explore the portfolio, projects, skills and experience of Lakshya Soni.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://lakshya-portfolio-gamma.vercel.app/" },
-      { property: "og:image", content: "https://lakshya-portfolio-gamma.vercel.app/portface.png" },
+      { property: "og:url", content: PREVIEW_URL },
+      { property: "og:image", content: `${PREVIEW_URL}Previewe.png` },
       { property: "og:image:width", content: "1254" },
       { property: "og:image:height", content: "1254" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:image", content: "https://lakshya-portfolio-gamma.vercel.app/portface.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${PREVIEW_URL}Previewe.png` },
     ],
   }),
   component: Index,
 });
 
-const EMAIL = "sonilakshya0177@gmail.com";
-const RESUME =
+const EMAIL = "sonilakshya0177@gmail.com";const RESUME =
   "https://drive.google.com/file/d/1XEuYLsGWyVv3PA48CB0ezyyCUPxIwAol/view?usp=drive_link";
 const ROLES = ["+ frontend builder", "+ full-stack engineer", "+ cs graduate"];
 const CATS = ["Full-Stack", "Frontend", "Tools"] as const;
@@ -609,6 +610,24 @@ function Index() {
                     </span>
                   ))}
                 </div>
+
+                <a
+                  href={PREVIEW_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group block overflow-hidden rounded-xl border border-border"
+                  aria-label="Open live portfolio preview"
+                >
+                  <img
+                    src="/Previewe.png"
+                    alt="Preview of Lakshya Soni's portfolio"
+                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="flex items-center justify-between bg-carbon px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-paper">
+                    Live preview
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </a>
 
                 {(
                   [
