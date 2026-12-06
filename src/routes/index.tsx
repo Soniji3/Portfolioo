@@ -29,18 +29,25 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PREVIEW_URL },
-      { property: "og:image", content: `${PREVIEW_URL}Previewe.png` },
+      {
+        property: "og:image",
+        content: "https://github.com/Soniji3/Portfolioo/blob/main/public/Previewe.png?raw=true",
+      },
       { property: "og:image:width", content: "595" },
       { property: "og:image:height", content: "359" },
       { property: "og:image:alt", content: "Preview of Lakshya Soni's portfolio" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${PREVIEW_URL}Previewe.png` },
+      {
+        name: "twitter:image",
+        content: "https://github.com/Soniji3/Portfolioo/blob/main/public/Previewe.png?raw=true",
+      },
     ],
   }),
   component: Index,
 });
 
-const EMAIL = "sonilakshya0177@gmail.com";const RESUME =
+const EMAIL = "sonilakshya0177@gmail.com";
+const RESUME =
   "https://drive.google.com/file/d/1XEuYLsGWyVv3PA48CB0ezyyCUPxIwAol/view?usp=drive_link";
 const ROLES = ["+ frontend builder", "+ full-stack engineer", "+ cs graduate"];
 const CATS = ["Full-Stack", "Frontend", "Tools"] as const;
