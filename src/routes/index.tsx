@@ -14,46 +14,6 @@ import CustomCursor from "@/components/CustomCursor";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title: "Lakshya Soni — Full-Stack & Frontend Developer",
-      },
-      {
-        name: "description",
-        content:
-          "Selected works, skills and credentials of Lakshya Soni, a Rajasthan-based software developer and CS graduate.",
-      },
-      {
-        property: "og:title",
-        content: "Lakshya Soni — Full-Stack & Frontend Developer",
-      },
-      {
-        property: "og:description",
-        content: "Explore the portfolio, projects, skills and experience of Lakshya Soni.",
-      },
-      { property: "og:type", content: "website" },
-      {
-        property: "og:url",
-        content: "https://lakshya-portfolio-gamma.vercel.app/",
-      },
-      {
-        property: "og:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/Previewe.png",
-      },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Lakshya Soni portfolio preview" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:image",
-        content: "https://lakshya-portfolio-gamma.vercel.app/Previewe.png",
-      },
-    ],
-  }),
-  component: Index,
-});
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
       { title: "Lakshya Soni — Full-Stack & Frontend Developer" },
       {
         name: "description",
