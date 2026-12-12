@@ -645,7 +645,7 @@ function Index() {
                   aria-label="Open live portfolio preview"
                 >
                   <img
-                    src="/Previewe.png"
+                    src="/Portface.png"
                     alt="Preview of Lakshya Soni's portfolio"
                     className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
