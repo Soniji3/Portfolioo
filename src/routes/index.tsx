@@ -16,30 +16,38 @@ const PREVIEW_URL = "https://lakshya-portfolio-gamma.vercel.app/";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lakshya Soni — Full-Stack & Frontend Developer" },
+      {
+        title: "Lakshya Soni — Developer Portfolio",
+      },
       {
         name: "description",
-        content:
-          "Selected works, skills and credentials of Lakshya Soni, a Rajasthan-based software developer and CS graduate.",
-      },
-      { property: "og:title", content: "Lakshya Soni — Full-Stack & Frontend Developer" },
-      {
-        property: "og:description",
-        content: "Explore the portfolio, projects, skills and experience of Lakshya Soni.",
+        content: "Explore Lakshya Soni's developer portfolio, projects and skills.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PREVIEW_URL },
       {
-        property: "og:image",
-        content: "https://github.com/Soniji3/Portfolioo/blob/main/public/Previewe.png?raw=true",
+        property: "og:title",
+        content: "Lakshya Soni — Developer Portfolio",
       },
-      { property: "og:image:width", content: "595" },
-      { property: "og:image:height", content: "359" },
-      { property: "og:image:alt", content: "Preview of Lakshya Soni's portfolio" },
-      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:description",
+        content: "Explore my projects, skills and developer portfolio.",
+      },
+      {
+        property: "og:image",
+        content: `${PREVIEW_URL}portface.png`,
+      },
+      {
+        property: "og:image:alt",
+        content: "Lakshya Soni portfolio preview",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
       {
         name: "twitter:image",
-        content: "https://github.com/Soniji3/Portfolioo/blob/main/public/Previewe.png?raw=true",
+        content: `${PREVIEW_URL}portface.png`,
       },
     ],
   }),
