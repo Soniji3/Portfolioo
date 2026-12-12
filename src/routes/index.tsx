@@ -223,21 +223,31 @@ function Index() {
       <header
         className={`${section} mx-auto flex max-w-[1400px] items-center justify-between py-6`}
       >
-        <span className="text-sm font-bold tracking-tight">lakshya.</span>
+        <a href="#about" aria-label="Home">
+          <img
+            src="/Logo.png"
+            alt="Logo"
+            className="h-30 w-auto object-contain border-2 border-transparent hover:border-[#DB4C32] transition-all duration-300"
+          />
+        </a>
+
         <nav className="flex items-center gap-6 text-sm font-medium">
           <a href="#about" className="hover:opacity-60">
             About
           </a>
+
           <a href="#work" className="hover:opacity-60">
             Works
           </a>
+
           <a href="#contact" className="hover:opacity-60">
             Contact
           </a>
-          <a href="#about" aria-label="Menu" className="flex flex-col gap-1">
+
+          <button aria-label="Menu" className="flex flex-col gap-1">
             <span className="h-0.5 w-5 bg-foreground" />
             <span className="h-0.5 w-5 bg-foreground" />
-          </a>
+          </button>
         </nav>
       </header>
 
