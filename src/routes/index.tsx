@@ -55,8 +55,7 @@ export const Route = createFileRoute("/")({
 });
 
 const EMAIL = "sonilakshya0177@gmail.com";
-const RESUME =
-  "https://drive.google.com/file/d/1XEuYLsGWyVv3PA48CB0ezyyCUPxIwAol/view?usp=drive_link";
+const RESUME = "https://drive.google.com/file/d/1ZM6PvOgAFsQpUx-K_rBRpm2GLYo4OR66/view?usp=sharing";
 const ROLES = ["+ frontend builder", "+ full-stack engineer", "+ cs graduate"];
 const CATS = ["Full-Stack", "Frontend", "Tools"] as const;
 const TECHS = ["React", "Node.js", "JavaScript"] as const;
@@ -81,7 +80,7 @@ const PROJECTS: Project[] = [
     desc: "Full-featured web application with user authentication, dynamic product catalog, interactive cart, and payment gateway integration.",
     tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
     badges: ["React", "Node.js", "Full-Stack", "MongoDB"],
-    repo: "https://github.com/Soniji3/Catering-Site.git",
+    repo: "https://soniji3.github.io/Catering-Site/",
     cats: ["Full-Stack", "Frontend"],
     tags: ["React", "Node.js", "JavaScript"],
     highlights: [
@@ -99,11 +98,11 @@ const PROJECTS: Project[] = [
   },
   {
     n: "02",
-    title: "Responsive Calculator",
-    desc: "Precision calculator web app with intuitive responsive interface, keyboard event bindings, and clean micro-interactions.",
+    title: "My Tooly",
+    desc: "MyTooly is your one-stop destination for free, easy-to-use online tools designed to make everyday tasks faster and simpler. From productivity and text utilities to file conversion, calculators, generators, and other useful tools, MyTooly brings everything together in one convenient place. No complicated setup, no unnecessary hassle—just simple, smart, and accessible tools to help you get things done efficiently, anytime and anywhere.",
     tech: ["JavaScript (ES6+)", "HTML5", "Modern CSS"],
     badges: ["JavaScript", "Frontend", "HTML/CSS"],
-    repo: "https://github.com/Soniji3/calculator.git",
+    repo: "https://mytooly.vercel.app/",
     cats: ["Frontend", "Tools"],
     tags: ["JavaScript"],
     highlights: [
@@ -120,7 +119,7 @@ const PROJECTS: Project[] = [
     desc: "Developer tool to quickly generate simulated repository structures with custom README templates and local storage persistence.",
     tech: ["React", "Modern CSS", "LocalStorage API"],
     badges: ["React", "Developer Tools", "LocalStorage"],
-    repo: "https://github.com/Soniji3/Git_Commit.git",
+    repo: "https://soniji3.github.io/Catering-Site/",
     cats: ["Tools", "Frontend"],
     tags: ["React", "JavaScript"],
     highlights: [
@@ -227,94 +226,108 @@ function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden">
       <CustomCursor />
+      <div className="relative isolate overflow-hidden">
+        {/* Shared blurred background */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <div className="absolute -top-20 left-[10%] h-72 w-72 rounded-full bg-vermillion/20 blur-[100px]" />
 
-      <header
-        className={`${section} mx-auto flex max-w-[1400px] items-center justify-between py-6`}
-      >
-        <a href="#about" aria-label="Home">
-          <img
-            src="/Logo.png"
-            alt="Logo"
-            className="h-30 w-auto object-contain border-2 border-transparent hover:border-[#DB4C32] transition-all duration-300"
-          />
-        </a>
+          <div className="absolute top-[20%] right-[5%] h-96 w-96 rounded-full bg-orange-300/20 blur-[120px]" />
 
-        <nav className="flex items-center gap-6 text-sm font-medium">
-          <a href="#about" className="hover:opacity-60">
-            About
-          </a>
-
-          <a href="#work" className="hover:opacity-60">
-            Works
-          </a>
-
-          <a href="#contact" className="hover:opacity-60">
-            Contact
-          </a>
-
-          <button aria-label="Menu" className="flex flex-col gap-1">
-            <span className="h-0.5 w-5 bg-foreground" />
-            <span className="h-0.5 w-5 bg-foreground" />
-          </button>
-        </nav>
-      </header>
-
-      {/* Hero */}
-      <section
-        className={`${section} mx-auto flex min-h-[88vh] max-w-[1400px] flex-col justify-between py-10`}
-      >
-        <div className="mt-10">
-          <p className="rise text-xl font-medium md:text-3xl">Hi, I am Lakshya.</p>
-          <h1 className="rise mt-4 text-[clamp(3rem,11vw,10.5rem)] font-extrabold lowercase leading-[0.86] tracking-[-0.06em]">
-            software developer
-            <br />
-            <span className="block h-[1.1em] overflow-hidden">
-              <span key={role} className="rise block leading-none">
-                {ROLES[role]}
-              </span>
-            </span>
-          </h1>
+          <div className="absolute top-[45%] left-[40%] h-64 w-64 rounded-full bg-rose-300/20 blur-[100px]" />
         </div>
-
-        <div className="rise mt-12 grid gap-8 border-t border-border pt-8 text-sm leading-relaxed sm:grid-cols-2 lg:grid-cols-3">
-          <p>
-            Rajasthan-based multidisciplinary developer and CS graduate from Rajasthan University.
-            Crafting visual stories and resilient web apps.
-          </p>
-          <p>
-            Passionate about human-centered interfaces, performant APIs, and accessible digital
-            experiences. Clean code is my craft.
-          </p>
-          <p className="flex flex-wrap items-center gap-x-2">
-            Rajasthan, India •{" "}
-            <a href={`mailto:${EMAIL}`} className="underline underline-offset-4">
-              {EMAIL}
-            </a>{" "}
-            •{" "}
-            <span className="inline-flex items-center gap-2">
-              <span className="pulse-dot h-2 w-2 rounded-full bg-pulse" />
-              Open to Opportunities 2026
-            </span>
-          </p>
-        </div>
-
-        <a
-          href="#work"
-          className={`${mono} mx-auto mt-14 flex flex-col items-center gap-3 text-foreground`}
+        <header
+          className={`${section} relative isolate mx-auto flex max-w-[1400px] items-center justify-between overflow-hidden py-6`}
         >
-          <span>explore my work</span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground transition-transform hover:translate-y-1">
-            ↓
-          </span>
-        </a>
-      </section>
+          {/* Header content */}
+          <a href="#about" aria-label="Home" className="relative z-10">
+            <img
+              src="/Logo.png"
+              alt="Logo"
+              className="h-30 w-auto object-contain border-2 border-transparent transition-all duration-300 hover:border-[#DB4C32]"
+            />
+          </a>
+
+          <nav className="relative z-10 flex items-center gap-6 text-sm font-medium">
+            <a href="#about" className="hover:opacity-60">
+              About
+            </a>
+
+            <a href="#work" className="hover:opacity-60">
+              Works
+            </a>
+
+            <a href="#contact" className="hover:opacity-60">
+              Contact
+            </a>
+
+            <button aria-label="Menu" className="flex flex-col gap-1">
+              <span className="h-0.5 w-5 bg-foreground" />
+              <span className="h-0.5 w-5 bg-foreground" />
+            </button>
+          </nav>
+        </header>
+
+        {/* Hero */}
+        <section
+          className={`${section} relative isolate mx-auto flex min-h-[88vh] max-w-350 flex-col justify-between overflow-hidden py-10`}
+        >
+          {/* Hero content */}
+          <div className="relative z-10 mt-10">
+            <p className="rise text-xl font-medium md:text-3xl">Hi, I am Lakshya.</p>
+
+            <h1 className="rise mt-4 text-[clamp(3rem,11vw,10.5rem)] font-extrabold lowercase leading-[0.86] tracking-[-0.06em]">
+              software developer
+              <br />
+              <span className="block h-[1.1em] overflow-hidden">
+                <span key={role} className="rise block leading-none">
+                  {ROLES[role]}
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          <div className="rise relative z-10 mt-12 grid gap-8 border-t border-border pt-8 text-sm leading-relaxed sm:grid-cols-2 lg:grid-cols-3">
+            <p>
+              Rajasthan-based multidisciplinary developer and CS graduate from Rajasthan University.
+              Crafting visual stories and resilient web apps.
+            </p>
+
+            <p>
+              Passionate about human-centered interfaces, performant APIs, and accessible digital
+              experiences. Clean code is my craft.
+            </p>
+
+            <p className="flex flex-wrap items-center gap-x-2">
+              Rajasthan, India •{" "}
+              <a href={`mailto:${EMAIL}`} className="underline underline-offset-4">
+                {EMAIL}
+              </a>{" "}
+              •{" "}
+              <span className="inline-flex items-center gap-2">
+                <span className="pulse-dot h-2 w-2 rounded-full bg-pulse" />
+                Open to Opportunities 2026
+              </span>
+            </p>
+          </div>
+
+          <a
+            href="#work"
+            className={`${mono} relative z-10 mx-auto mt-14 flex flex-col items-center gap-3 text-foreground`}
+          >
+            <span>explore my work</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground transition-transform hover:translate-y-1">
+              ↓
+            </span>
+          </a>
+        </section>
+      </div>
 
       {/* Selected works filter header (vermillion red) */}
       <section
         id="work"
         className={`${section} scroll-mt-0 bg-vermillion py-20 text-paper md:py-28`}
       >
-        <div className="mx-auto max-w-[1400px]">
+        <div className="mx-auto max-w-350">
           <p className="max-w-4xl text-2xl font-semibold leading-relaxed tracking-tight md:text-5xl">
             As a multidisciplinary developer, I build{" "}
             {CATS.map((c) => (
@@ -638,21 +651,29 @@ function Index() {
                 </div>
 
                 <a
-                  href={PREVIEW_URL}
+                  href={open.repo}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="group block overflow-hidden rounded-xl border border-border"
-                  aria-label="Open live portfolio preview"
+                  aria-label="Open MyTooly live preview"
                 >
-                  <img
-                    src="/Portface.png"
-                    alt="Preview of Lakshya Soni's portfolio"
-                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+                  <div className="aspect-video w-full overflow-hidden bg-white">
+                    <iframe
+                      src={open.repo}
+                      title="MyTooly live preview"
+                      className="h-full w-full border-0 pointer-events-none"
+                      loading="lazy"
+                    />
+                  </div>
+
                   <span className="flex items-center justify-between bg-carbon px-4 py-3 font-mono text-[11px] uppercase tracking-widest text-paper">
-                    Live preview
+                    Live Preview
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
+                </a>
+
+                <a href={open.repo} target="_blank" rel="noopener noreferrer">
+                  View GitHub Repository
                 </a>
 
                 {(
